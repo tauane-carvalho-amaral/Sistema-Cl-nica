@@ -6,7 +6,7 @@ class Pessoa(ABC):
         self.__id = id
         self.__nome = nome
         self.__cpf = cpf
-        self.__data_nascimento = data_nascimento
+        self.data_nascimento = data_nascimento
         
     @property
     def id(self) -> int:
@@ -46,9 +46,18 @@ class Pessoa(ABC):
     def data_nascimento(self, data_nascimento: date):
         if not isinstance(data_nascimento, date):
             raise TypeError("A data de nascimento deve ser do tipo datetime.date.")
+
+        hoje = date.today()
+
+        idade = hoje.year - data_nascimento.year - (
+            (hoje.month, hoje.day) <
+            (data_nascimento.month, data_nascimento.day)
+    )
+
+        if idade < 18:
+            raise ValueError("Somente pessoas maiores de idade podem ser cadastradas.")
         self.__data_nascimento = data_nascimento
-      
-      
+     
     def calcular_idade(self) -> int:
         hoje = date.today()
         idade = hoje.year - self.__data_nascimento.year - (

@@ -65,9 +65,17 @@ class Pagamento (ABC):
             and self.__valor_pago > 0
         )
     
-    def calcular_valor_restante(self) -> float:
-        return self.__atendimento.calcular_valor_total() - self.__valor_pago
-    
+    def calcular_valor_restante(self, pagamentos: list) -> float:
+        total_pago = sum(
+            p.valor_pago for p in pagamentos
+            if p.atendimento.id == self.__atendimento.id
+        )
+
+        return round(
+            self.__atendimento.calcular_valor_total() - total_pago,
+            2
+        )
+        
     def validar_data_pagamento(self) -> bool:
         return (
             isinstance(self.__data, date)

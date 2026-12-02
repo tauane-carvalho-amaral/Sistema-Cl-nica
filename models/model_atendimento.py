@@ -86,21 +86,18 @@ class Atendimento:
 
     @property
     def valor_total(self) -> float:
-        return self.__valor_total
+        return self.calcular_valor_total()
     
-    #adiciona um procedimento
     def add_procedimento(self, procedimento: Procedimento) -> None:
         if procedimento not in self.__procedimentos:
             self.__procedimentos.append(procedimento)
             self.calcular_valor_total()
     
-    #remove um procedimento
     def rem_procedimento(self, procedimento: Procedimento) -> None:
         if procedimento in self.__procedimentos:
             self.__procedimentos.remove(procedimento)
             self.calcular_valor_total()
             
-    #calcula o valor total dos procedimentos
     def calcular_valor_total(self) -> float:
         self.__valor_total = sum(
             procedimento.custo
@@ -108,7 +105,6 @@ class Atendimento:
         )
         return self.__valor_total
     
-    #valida as regras do agendamento
     def validar_regras_agendamento(self) -> None:
         if self.__data is None:
             raise ValueError('A data do atendimento é obrigatoria!!')
